@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: "{{ .Values.deployment.repository }}: {{ .Values.deployment.image }}"
+        image: "{{ .Values.deployment.repository }}:{{ .Values.deployment.image }}"
         resources:
           requests:
             memory: "128Mi"
