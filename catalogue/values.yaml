@@ -1,0 +1,8 @@
+hpa:
+  cpuutilization: 50
+deployment:
+  replicas: 1
+  image: "hanumanth897/catalogue"
+  version: "4.0.0"
+configmap:
+  mongo_url: "mongodb://mongodb:27017/catalogue"
