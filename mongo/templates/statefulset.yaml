@@ -1,0 +1,40 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mongodb
+      test: statefulset
+  serviceName: "mongodb-headless"
+  replicas: {{ .Values.StatefulSet.replicas}} 
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: mongodb
+        test: statefulset
+    spec:
+      containers:
+      - name: mongodb
+        image: "{{ .Values.StatefulSet.imageRepository }}:{{ .Values.StatefulSet.imageTag }}"
+        ports:
+        - containerPort: 27017
+          name: mongodb
+        volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+  #PVC
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "roboshop-ebs"
+      resources:
+        requests:
+          storage: 1Gi
