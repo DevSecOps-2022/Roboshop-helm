@@ -1,0 +1,6 @@
+deployment:
+  Replicas: 1
+  repository: hanumanth897/frontend
+  image: 4.0.0
+hpa:
+  cpuutilization: 50

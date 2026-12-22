@@ -1,0 +1,46 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: frontend
+    environment: dev
+spec:
+  replicas: {{ .Values.deployment.Replicas }}
+  selector:
+    matchLabels:
+      project: roboshop
+      component: frontend
+      environment: dev
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: frontend
+        environment: dev
+    spec:
+      containers:
+      - name: frontend
+        image: "{{ .Values.deployment.repository }}: {{ .Values.deployment.image }}"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+        volumeMounts:
+        - name: frontend-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+          readOnly: true
+      volumes:
+      - name: frontend-config
+        configMap:
+          name: frontend
+          items:
+          - key: nginx.conf
+            path: nginx.conf
